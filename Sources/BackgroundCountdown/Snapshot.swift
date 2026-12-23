@@ -96,6 +96,8 @@ enum Snapshotter {
             }
             .padding(30)
         }
+        .frame(width: (gallery.map { $0.1.width }.max() ?? 300) + 60,
+               height: gallery.reduce(0) { $0 + $1.1.height } + CGFloat(max(gallery.count - 1, 0)) * 18 + 60)
         .environment(\.colorScheme, .dark)
         if !write(galleryView, to: dir.appendingPathComponent("gallery.png")) { failures += 1 }
 
@@ -107,11 +109,22 @@ enum Snapshotter {
         FileHandle.standardError.write(Data((text + "\n").utf8))
     }
 
+    /// Draws a view into a PNG. This goes through an off-screen window rather than ImageRenderer,
+    /// because ImageRenderer needs a graphics card and GitHub's virtual Macs don't have one.
     private static func write<V: View>(_ view: V, to url: URL) -> Bool {
-        let renderer = ImageRenderer(content: view)
-        renderer.scale = 2
-        guard let cg = renderer.cgImage else { return false }
-        let rep = NSBitmapImageRep(cgImage: cg)
+        let hosting = NSHostingView(rootView: view)
+        let size = hosting.fittingSize
+        guard size.width > 0, size.height > 0 else { return false }
+        hosting.frame = NSRect(origin: .zero, size: size)
+        let window = NSWindow(contentRect: hosting.frame, styleMask: [.borderless], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = hosting
+        hosting.layoutSubtreeIfNeeded()
+        hosting.display()
+
+        guard let rep = hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds) else { return false }
+        hosting.cacheDisplay(in: hosting.bounds, to: rep)
+        window.close()
         guard let data = rep.representation(using: .png, properties: [:]) else { return false }
         do {
             try data.write(to: url)
