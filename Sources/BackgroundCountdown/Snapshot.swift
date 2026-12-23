@@ -61,7 +61,9 @@ enum Snapshotter {
         var failures = 0
         var gallery: [(ClockSpec, CGSize)] = []
 
+        log("Rendering previews into \(dir.path)")
         for sample in samples(now: now) {
+            log("  \(sample.file)")
             let spec = sample.spec
             let size = CGSize(width: spec.width, height: spec.height)
             let model = ClockModel(spec: spec, settings: settings, fallbackColor: ColorSpec.fallback(index: 0))
@@ -99,6 +101,10 @@ enum Snapshotter {
 
         print("Wrote previews to \(dir.path) with \(failures) failure(s).")
         return failures == 0 ? 0 : 1
+    }
+
+    private static func log(_ text: String) {
+        FileHandle.standardError.write(Data((text + "\n").utf8))
     }
 
     private static func write<V: View>(_ view: V, to url: URL) -> Bool {

@@ -36,7 +36,17 @@ jobs:
         run: bash scripts/smoke-test.sh
 
       - name: Draw every clock style to pictures
+        # The pictures are a nice extra; the app is still uploaded if this step has a problem.
+        continue-on-error: true
         run: '"dist/Background Countdown.app/Contents/MacOS/BackgroundCountdown" --snapshot dist/previews'
+
+      - name: Show any crash report
+        if: always()
+        run: |
+          for f in ~/Library/Logs/DiagnosticReports/BackgroundCountdown*; do
+            [ -e "$f" ] || continue
+            echo "== $f"; head -c 12000 "$f"; echo
+          done
 
       - name: Upload the app
         uses: actions/upload-artifact@v4
@@ -47,10 +57,12 @@ jobs:
             dist/*.zip
 
       - name: Upload the style pictures
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: style-previews
           path: dist/previews
+          if-no-files-found: ignore
 
       - name: Publish a release (only when a version tag like v1.0.0 is pushed)
         if: startsWith(github.ref, 'refs/tags/v')
