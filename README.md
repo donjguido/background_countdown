@@ -178,7 +178,7 @@ A small native Mac app written in Swift: AppKit for the windows and menu bar, Sw
 - `scripts/build-app.sh`: builds the app, a zip and a disk image into `dist/` (on a Mac with Xcode).
 - `scripts/smoke-test.sh`: runs the built app for a few seconds against a throwaway settings file.
 
-Every push is built on GitHub’s macOS runners by [.github/workflows/build.yml](.github/workflows/build.yml): unit tests, the app itself (for Apple Silicon and Intel), a short run of the app, and pictures of every style. The app and the pictures are attached to the run. Pushing a version tag such as `v1.0.0` also publishes a release with the disk image.
+Every push is built on GitHub’s macOS runners by [.github/workflows/build.yml](.github/workflows/build.yml): unit tests, the app itself (for Apple Silicon and Intel), a short run of the app, and pictures of every style. The app and the pictures are attached to the run. To publish a version, make a release on GitHub’s website (**Releases › Draft a new release**, type a new tag such as `v1.0.0`, then **Publish release**). The build then attaches the disk image, the zip and a picture of the styles to that release within a few minutes. Pushing a version tag from the command line does the same.
 
 To build it yourself on a Mac:
 
