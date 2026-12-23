@@ -1,0 +1,65 @@
+{
+  "_help": "Countdown clocks for Background Countdown. See the README for every option.",
+  "version": 1,
+  "settings": {
+    "showClocks": true,
+    "locked": false,
+    "showSeconds": true,
+    "hoverAnimation": "flip",
+    "hideFinished": true
+  },
+  "clocks": [
+    {
+      "id": "lisbon",
+      "title": "Lisbon",
+      "emoji": "🇵🇹",
+      "date": "2027-05-14",
+      "endDate": "2027-05-24",
+      "color": "coral",
+      "style": "flip",
+      "x": 60,
+      "y": 80,
+      "width": 380,
+      "note": "Flight AC 1234 leaves at 6:40 PM (example)"
+    },
+    {
+      "id": "cottage",
+      "title": "Cottage week",
+      "emoji": "🛶",
+      "date": "2027-07-31",
+      "endDate": "2027-08-07",
+      "color": "#2A9D8F",
+      "style": "ring",
+      "background": "dark",
+      "x": 60,
+      "y": 300,
+      "width": 220
+    },
+    {
+      "id": "flight-home",
+      "title": "Flight home",
+      "emoji": "✈️",
+      "date": "2027-12-23T15:45",
+      "color": "indigo",
+      "style": "digital",
+      "hoverAnimation": "spin",
+      "x": 300,
+      "y": 300,
+      "width": 360
+    },
+    {
+      "id": "birthday",
+      "title": "My birthday",
+      "emoji": "🎂",
+      "date": "2027-03-03",
+      "repeat": "yearly",
+      "color": "gold",
+      "style": "minimal",
+      "background": "solid",
+      "hoverAnimation": "bounce",
+      "x": 460,
+      "y": 80,
+      "width": 280
+    }
+  ]
+}
