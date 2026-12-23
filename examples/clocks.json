@@ -3,7 +3,7 @@
   "version": 1,
   "settings": {
     "showClocks": true,
-    "locked": false,
+    "locked": true,
     "showSeconds": true,
     "hoverAnimation": "flip",
     "hideFinished": true

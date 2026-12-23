@@ -256,9 +256,10 @@ public struct AppSettings: Equatable {
 
     public init(raw: [String: JSONValue] = [:]) { self.raw = raw }
 
-    /// When locked, clicks go straight through the clocks to the desktop.
+    /// True (the usual state): the clocks sit on the wallpaper, under the desktop icons,
+    /// and clicks go straight through them. False while the person is moving and resizing them.
     public var locked: Bool {
-        get { raw["locked"]?.boolValue ?? false }
+        get { raw["locked"]?.boolValue ?? true }
         set { raw["locked"] = .bool(newValue) }
     }
 

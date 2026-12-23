@@ -81,8 +81,7 @@ final class ClockWindowController {
         panel.hasShadow = false
         panel.hidesOnDeactivate = false
         panel.isReleasedWhenClosed = false
-        // Just above the desktop icons, below every ordinary window.
-        panel.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 1)
+        panel.level = ClockWindowController.level(locked: model.settings.locked)
         panel.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
 
         let container = NSView(frame: NSRect(origin: .zero, size: frame.size))
@@ -116,8 +115,19 @@ final class ClockWindowController {
         if !panel.isVisible { panel.orderFrontRegardless() }
     }
 
+    /// Normally the clocks sit on the wallpaper: under the desktop icons and every window,
+    /// with clicks passing straight through. While arranging, they rise just above the icons
+    /// (still under every window) so they can be dragged and resized.
+    static func level(locked: Bool) -> NSWindow.Level {
+        let key: CGWindowLevelKey = locked ? .desktopWindow : .desktopIconWindow
+        return NSWindow.Level(rawValue: Int(CGWindowLevelForKey(key)) + 1)
+    }
+
     private func applyLock() {
-        panel.ignoresMouseEvents = model.settings.locked
+        let locked = model.settings.locked
+        panel.ignoresMouseEvents = locked
+        let level = ClockWindowController.level(locked: locked)
+        if panel.level != level { panel.level = level }
     }
 
     func close() {

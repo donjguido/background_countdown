@@ -45,14 +45,16 @@ jobs:
         continue-on-error: true
         run: '"dist/Background Countdown.app/Contents/MacOS/BackgroundCountdown" --snapshot dist/previews'
 
-      - name: List the pictures, with a small copy of the gallery in the log
+      - name: List the pictures, with small copies in the log
         if: always()
         run: |
           ls -l dist/previews || true
-          if [ -f dist/previews/gallery.png ]; then
-            sips -s format jpeg -s formatOptions 60 -Z 700 dist/previews/gallery.png --out /tmp/gallery-small.jpg >/dev/null
-            echo "GALLERY_BASE64_START"; base64 -i /tmp/gallery-small.jpg; echo "GALLERY_BASE64_END"
-          fi
+          for name in gallery desktop-everyday desktop-arranging; do
+            f="dist/previews/$name.png"
+            [ -f "$f" ] || continue
+            sips -s format jpeg -s formatOptions 70 -Z 1200 "$f" --out "/tmp/$name-small.jpg" >/dev/null
+            echo "BASE64_START $name"; base64 -i "/tmp/$name-small.jpg"; echo "BASE64_END $name"
+          done
 
       - name: Show any crash report
         if: always()

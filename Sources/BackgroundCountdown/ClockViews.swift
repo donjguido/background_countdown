@@ -32,6 +32,15 @@ struct ClockRootView: View {
                 .padding(StyleCanvas.margin)
                 .frame(width: canvas.width, height: canvas.height)
                 .modifier(HoverEffect(kind: model.animation, token: model.animationToken, glow: model.color))
+                .overlay {
+                    // A dashed outline shows the clocks can be moved while arranging.
+                    if !model.settings.locked {
+                        RoundedRectangle(cornerRadius: 24, style: .continuous)
+                            .strokeBorder(Color.white.opacity(0.9), style: StrokeStyle(lineWidth: 2, dash: [7, 5]))
+                            .padding(StyleCanvas.margin - 4)
+                            .shadow(color: .black.opacity(0.5), radius: 1)
+                    }
+                }
                 .overlay(alignment: .bottomTrailing) {
                     if model.isHovered && !model.settings.locked {
                         ResizeGrip().padding(StyleCanvas.margin + 4)

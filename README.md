@@ -2,13 +2,13 @@
 
 Countdown clocks to your next vacations, right on your Mac desktop.
 
-Each clock sits behind your windows like part of the wallpaper. You can give it a title, an emoji, a colour and one of four styles, drag it anywhere, and resize it. Claude can fill in your vacations for you from your calendar or email, because all the clocks live in one plain settings file.
+The clocks become part of your wallpaper: they sit behind your desktop icons and every window, and clicks pass straight through them, so they never get in the way of your work. You can give each clock a title, an emoji, a colour and one of four styles, and move and resize them whenever you like. Claude can fill in your vacations for you from your calendar or email, because all the clocks live in one plain settings file.
 
 Made as a birthday present, and free for anyone to use.
 
 **Styles:** flip cards, a progress ring, a glowing digital readout, or one big number of days to go. Each can sit on frosted glass, a solid colour, a dark card, or nothing at all. When you move the mouse over a clock it flips, spins, bounces or glows (your choice, or turn it off).
 
-Pictures of every style are made automatically each time the app is built: open the latest run under **Actions**, then download **style-previews**.
+Pictures of every style, and two mock-ups of a whole desktop, are made automatically each time the app is built: open the latest run under **Actions**, then download **style-previews**.
 
 ## Install
 
@@ -42,15 +42,13 @@ Click the ⏱ menu bar icon and choose **Open at login**. If macOS refuses, add 
 
 ## Using the clocks
 
-- **Move a clock:** drag it.
-- **Resize a clock:** drag its bottom-right corner (a small grip shows when the mouse is over the clock). Or right-click and choose **Make bigger** or **Make smaller**.
-- **Change a clock:** right-click it (or Control-click, or double-click) and choose **Edit**. You can change the title, emoji, date and time, add a last day for a trip, make it repeat every year, and pick the style, card, colour and animation. The right-click menu also has quick **Style**, **Colour**, **Card** and **Animation** choices.
-- **Add a clock:** ⏱ menu › **Add a clock…**
-- **Hide or delete a clock:** right-click it. Hidden clocks can be brought back from the ⏱ menu.
-- **Lock them:** ⏱ menu › **Lock clocks in place**. Clicks then go straight through the clocks to the desktop, and the mouse-over animation still plays.
-- **Hide them all for a while:** ⏱ menu › untick **Show clocks on the desktop**.
+Day to day there’s nothing to do: the clocks sit on your wallpaper, under your desktop icons and windows, on every Space. Clicking where a clock is clicks the desktop, just as it would without the clock. The mouse-over animation still plays when you point at one.
 
-The clocks stay above the desktop icons and below every app window, on every Space.
+Everything else is in the ⏱ menu at the top of the screen:
+
+- **Move and resize clocks:** choose this to bring the clocks up for arranging. Each gets a dashed outline. Drag a clock to move it, drag its bottom-right corner to resize it, or right-click it for quick **Style**, **Colour**, **Card**, **Animation**, **Make bigger**, **Make smaller**, **Hide** and **Delete** choices. Choose **Done moving clocks** when you’re finished, and they go back to being wallpaper.
+- **Add a clock…** and **Edit a clock:** change the title, emoji, date and time, add a last day for a trip, make it repeat every year, and pick the style, card, colour and animation.
+- **Show a hidden clock**, **Show clocks on the desktop**, **Show seconds** and **Hide clocks when they’re over** do what they say.
 
 **When the day comes,** the clock says “It’s here!”. For a trip with a last day, it counts the days of vacation you have left. Once the trip is over, the clock hides itself (turn that off with ⏱ menu › **Hide clocks when they’re over**). Clocks set to repeat every year, like birthdays, start counting to next year instead.
 
@@ -108,7 +106,7 @@ A small example ([examples/clocks.json](examples/clocks.json) has a fuller one):
   "version": 1,
   "settings": {
     "showClocks": true,
-    "locked": false,
+    "locked": true,
     "showSeconds": true,
     "hoverAnimation": "flip",
     "hideFinished": true
@@ -157,7 +155,7 @@ Any other keys are kept as they are, so Claude can leave itself notes.
 | Key | What it does | Default |
 |---|---|---|
 | `showClocks` | Show the clocks at all. | `true` |
-| `locked` | Clicks go through the clocks to the desktop. | `false` |
+| `locked` | `true` keeps the clocks on the wallpaper with clicks passing through. `false` raises them for moving and resizing. | `true` |
 | `showSeconds` | Show the seconds ticking. | `true` |
 | `hoverAnimation` | What clocks do when the mouse goes over them: `flip`, `spin`, `bounce`, `pulse` or `none`. | `"flip"` |
 | `hideFinished` | Hide a clock once its day or trip is over. | `true` |
@@ -171,7 +169,7 @@ Any other keys are kept as they are, so Claude can leave itself notes.
 
 ## How it’s built
 
-A small native Mac app written in Swift: AppKit for the windows and menu bar, SwiftUI for drawing the clocks. Each clock is its own borderless window placed just above the desktop icons, so it can be dragged and resized while staying behind your other windows. The mouse-over animation works by checking where the pointer is, so the app needs no special permissions.
+A small native Mac app written in Swift: AppKit for the windows and menu bar, SwiftUI for drawing the clocks. Each clock is its own borderless window placed just above the wallpaper and below the desktop icons, and it ignores the mouse. While arranging, the windows rise just above the icons (still below every app window) so they can be dragged and resized. The mouse-over animation works by checking where the pointer is, so the app needs no special permissions.
 
 - `Sources/CountdownCore`: the settings file, date reading and countdown maths (unit tested).
 - `Sources/BackgroundCountdown`: the app.

@@ -15,37 +15,38 @@ For anything that doesn’t match what’s described, take a screenshot (Shift-C
 
 **Expect:** two example clocks on the desktop (“Next vacation” and “Big trip”) and a ⏱ timer icon in the menu bar. The seconds tick on the first clock.
 
-## 2. The clocks sit behind your windows
+## 2. The clocks act like wallpaper
 
 - [ ] Open a Finder window and drag it over a clock. The window covers the clock.
-- [ ] Switch to another desktop Space (Control-Right Arrow) if you use Spaces. The clocks are there too.
-- [ ] Desktop icons next to a clock still open with a double-click.
-
-## 3. Move, resize, animate
-
-- [ ] Drag a clock to a new spot. It stays where you drop it.
+- [ ] Drag a file or folder onto the desktop on top of a clock. The icon shows in front of the clock, and you can still double-click it.
+- [ ] Click on a clock. Nothing happens to the clock: the click goes to the desktop, as if the clock weren’t there. Try dragging a selection box across it too.
 - [ ] Move the mouse over a clock. It flips once.
+- [ ] Switch to another desktop Space (Control-Right Arrow) if you use Spaces. The clocks are there too.
+
+## 3. Move and resize
+
+- [ ] ⏱ menu › **Move and resize clocks**. Each clock bounces and gets a dashed outline.
+- [ ] Drag a clock to a new spot. It stays where you drop it.
 - [ ] Hover over a clock and find the small grip in its bottom-right corner. Drag the grip to make the clock bigger, then smaller. It keeps its shape.
-- [ ] Click a clock once. It flips again.
+- [ ] ⏱ menu › **Done moving clocks**. The outlines go away and clicks pass through the clocks again.
 - [ ] Quit the app (⏱ menu › **Quit**) and open it again from Applications. The clocks come back where you left them, at the size you left them.
 
 ## 4. Edit a clock
 
-- [ ] Right-click a clock and choose **Edit**. A window opens.
+- [ ] ⏱ menu › **Edit a clock** › pick one. A window opens.
 - [ ] Change the title, add an emoji (Control-Command-Space opens the emoji picker), change the date to next week, pick a different colour, and click **Save**. The clock updates.
-- [ ] Right-click › **Style**: try all four styles (Flip cards, Ring, Digital, Big number).
+- [ ] Turn on ⏱ › **Move and resize clocks**, then right-click a clock › **Style**: try all four styles (Flip cards, Ring, Digital, Big number).
 - [ ] Right-click › **Card**: try all four (Frosted glass, Solid colour, Dark, No card). Check the text is readable on each against your wallpaper.
-- [ ] Right-click › **Animation**: try Spin, Bounce and Glow, hovering each time.
+- [ ] Right-click › **Animation**: try Spin, Bounce and Glow, hovering each time. Then choose **Done moving clocks**.
 - [ ] Edit a clock and turn on **Set a time of day**, then set it to a few minutes from now. When it reaches zero it should say “It’s here! 🎉”.
 
 ## 5. The menu bar
 
 - [ ] ⏱ › **Add a clock…** Make one. It appears near the middle of the screen.
-- [ ] ⏱ › **Lock clocks in place**. Try dragging a clock: it shouldn’t move, and clicking it should click the desktop behind. Hovering should still animate it. Unlock again.
 - [ ] ⏱ › untick **Show seconds**. The seconds disappear.
 - [ ] ⏱ › untick **Show clocks on the desktop**, then tick it again.
-- [ ] Right-click a clock › **Hide this clock**. Then ⏱ › **Show a hidden clock** brings it back.
-- [ ] Right-click a clock › **Delete this clock…** asks first, then removes it.
+- [ ] With **Move and resize clocks** on, right-click a clock › **Hide this clock**. Then ⏱ › **Show a hidden clock** brings it back.
+- [ ] Right-click a clock › **Delete this clock…** asks first, then removes it. Choose **Done moving clocks**.
 
 ## 6. The settings file (what Claude would edit)
 

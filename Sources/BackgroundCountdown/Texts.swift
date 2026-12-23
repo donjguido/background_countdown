@@ -2,15 +2,17 @@ import Foundation
 
 /// The first-launch greeting. Edit these two lines to make it personal before building.
 enum Welcome {
-    static let title = "Your countdown clocks are on the desktop"
+    static let title = "Your countdown clocks are on your wallpaper"
     static let message = """
-    Drag a clock to move it. Drag its bottom-right corner to resize it. Right-click a clock to edit the date, \
-    change its style or colour, or delete it.
+    They sit behind your desktop icons and windows, and clicks pass straight through them, \
+    so they never get in the way.
 
-    The ⏱ icon in the menu bar adds clocks and has “Copy instructions for Claude”, so Claude can fill in \
-    your vacations from your calendar or email.
+    To move or resize them, click the ⏱ icon in the menu bar and choose “Move and resize clocks”. \
+    Drag a clock to move it, drag its corner to resize it, or right-click it to change its date, style or colour. \
+    Choose “Done moving clocks” when you’re finished.
 
-    The two clocks you see are examples. Change them or delete them.
+    The ⏱ menu also adds and edits clocks, and has “Copy instructions for Claude”, so Claude can fill in \
+    your vacations from your calendar or email. The two clocks you see are examples.
     """
 }
 

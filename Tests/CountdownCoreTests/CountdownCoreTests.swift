@@ -173,6 +173,10 @@ final class ConfigTests: XCTestCase {
         XCTAssertTrue(c.repeatsYearly)
     }
 
+    func testClocksStartOnTheWallpaper() {
+        XCTAssertTrue(AppSettings().locked)
+    }
+
     func testStarterFileIsValid() {
         let doc = ConfigDocument.starter(today: Date())
         XCTAssertEqual(doc.clocks.count, 2)

@@ -286,9 +286,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ClockWindowDelegate {
         menu.addItem(item("Delete this clock…", #selector(deleteClock(_:)), MenuPayload(id: id)))
         menu.addItem(.separator())
         menu.addItem(item("Add a clock…", #selector(addClock), nil))
-        let lock = item("Lock clocks in place", #selector(toggleLock), nil)
-        lock.state = document.settings.locked ? .on : .off
-        menu.addItem(lock)
+        menu.addItem(item("Done moving clocks", #selector(toggleLock), nil))
         return menu
     }
 
@@ -462,7 +460,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ClockWindowDelegate {
         }
         if !warnings.isEmpty { menu.addItem(.separator()) }
 
+        let arrange = item(document.settings.locked ? "Move and resize clocks" : "Done moving clocks",
+                           #selector(toggleLock), nil)
+        arrange.toolTip = "Normally clicks pass through the clocks to the desktop. Turn this on to drag them around, resize them from the corner, or right-click them."
+        menu.addItem(arrange)
+        menu.addItem(.separator())
         menu.addItem(item("Add a clock…", #selector(addClock), nil, key: "n"))
+
+        let editable = document.clocks.compactMap { clock -> (String, String)? in
+            guard let id = clock.id else { return nil }
+            return (id, clock.title)
+        }
+        if !editable.isEmpty {
+            let editMenu = NSMenu()
+            for (id, title) in editable {
+                editMenu.addItem(item(title, #selector(editClock(_:)), MenuPayload(id: id)))
+            }
+            menu.addItem(submenu("Edit a clock", editMenu))
+        }
 
         let hidden = document.clocks.filter { $0.isHidden }
         if !hidden.isEmpty {
@@ -478,10 +493,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ClockWindowDelegate {
         let show = item("Show clocks on the desktop", #selector(toggleShowClocks), nil)
         show.state = document.settings.showClocks ? .on : .off
         menu.addItem(show)
-        let lock = item("Lock clocks in place", #selector(toggleLock), nil)
-        lock.state = document.settings.locked ? .on : .off
-        lock.toolTip = "When locked, clicks go through the clocks to the desktop."
-        menu.addItem(lock)
         let seconds = item("Show seconds", #selector(toggleSeconds), nil)
         seconds.state = document.settings.showSeconds ? .on : .off
         menu.addItem(seconds)
@@ -525,6 +536,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ClockWindowDelegate {
     @objc private func toggleLock() {
         document.settings.locked.toggle()
         save(); sync()
+        // A little bounce shows which clocks can now be moved.
+        if !document.settings.locked {
+            for controller in controllers.values { controller.clicked() }
+        }
     }
 
     @objc private func toggleSeconds() {
