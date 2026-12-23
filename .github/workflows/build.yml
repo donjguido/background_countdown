@@ -93,6 +93,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # A release made on the website pushes its tag too; that release gets its files from the step above.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists; nothing to do."
+            exit 0
+          fi
           gh release create "$GITHUB_REF_NAME" dist/*.dmg dist/*.zip dist/previews/gallery.png \
             --title "Background Countdown $GITHUB_REF_NAME" \
             --notes-file packaging/release-notes.md
