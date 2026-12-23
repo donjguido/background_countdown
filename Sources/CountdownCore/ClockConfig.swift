@@ -66,7 +66,7 @@ public enum HoverAnimation: String, CaseIterable {
         case "rotate", "twirl": return .spin
         case "jump", "grow", "resize", "pop": return .bounce
         case "glow", "flash": return .pulse
-        case "off", "false", "no": return .none
+        case "off", "false", "no": return HoverAnimation.none
         default: return nil
         }
     }

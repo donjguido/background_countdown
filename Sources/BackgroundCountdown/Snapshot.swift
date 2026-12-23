@@ -12,8 +12,10 @@ enum Snapshotter {
 
     static func samples(now: Date) -> [Sample] {
         let parser = DateParser()
-        let soon = now.addingTimeInterval(23 * 86_400 + 4 * 3_600 + 5 * 60 + 6)
-        let countFrom = parser.format(now.addingTimeInterval(-40 * 86_400), withTime: false)
+        // 23 days, 4 hours, 5 minutes and 6 seconds from now.
+        let offset: TimeInterval = 2_001_906
+        let soon = now.addingTimeInterval(offset)
+        let countFrom = parser.format(now.addingTimeInterval(-3_456_000), withTime: false)
 
         func clock(_ title: String, _ emoji: String, _ color: String, _ style: ClockStyle, _ bg: ClockBackground,
                    date: Date = soon, withTime: Bool = true) -> ClockSpec {
