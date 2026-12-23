@@ -12,7 +12,9 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    # GitHub said its Apple Silicon Macs were short of capacity, so this uses the Intel Macs.
+    # The app is still built for both Apple Silicon and Intel.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
 
